@@ -9,7 +9,7 @@ kwgraph=["path","width","legend"]
 #
 def slide2latex(sl):
     #
-    # Transform a "slide" object sl into LaTeX
+    # Create LaTeX from a "slide" object sl.
     #
     # Le tire (éventuel)  --->
     Env= Environment(loader=FunctionLoader(load_template))
@@ -29,9 +29,9 @@ def slide2latex(sl):
         l=BuildLaTeXMultiple(dsubs[k])
         LaTeX.append(l)
         #
-    ## fin de  la diapo. --->
+    ## end slide --------------------
     LaTeX.append("\\end{frame}")
-    # <----(fin)
+    # <----(end)
     texte = "".join(LaTeX)
     
     return texte

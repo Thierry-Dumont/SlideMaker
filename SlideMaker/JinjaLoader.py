@@ -1,8 +1,9 @@
 from jinja2 import Environment,FunctionLoader
 
+# We use Jinja2 templates to create LaTeX.
 # templates are in variables:
 
-
+# The variables ---------->
 beginslide='''
 \\begin{frame}
 {% if di.frametitle %}
@@ -59,10 +60,11 @@ susingle= '''{% if su.pos == "centered" %}
 {% else %}
 {{su.texte}}
 {% endif %}'''
-
+# Fin des  variables <----------
 #------------------------------------------------------
 
 def load_template(name):
+    # See Jinja2 documentation.
     try:
         return eval(name)
     except:

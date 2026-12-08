@@ -9,7 +9,7 @@ kwsub=["width","pos","type","inside_pos","boxed"]
 
 @dataclass
 class slide:
-    # Slides: coreepond to beamer frames.
+    # Slides: corespond to beamer frames.
     Titre: str  #= field(default="")
     # parts of a frame:
     subs: list[sub]#= field(default_factory =  sub("",""))
@@ -108,7 +108,7 @@ class sub:
 def limits(lines):
     #
     # The data file as special lines lile \\sub, \\slide and so on.
-    # Compute the rank of these lines.
+    # Compute the rank of these lines in ... lines.
     #
     posk=[]
     i=0
