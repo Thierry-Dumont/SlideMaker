@@ -3,6 +3,7 @@ from dataclasses import dataclass,field,asdict
 import sys
 from .BuildLaTeX import *
 from .Except import ExceptSl
+from .JinjaLoader import *
 #
 kws=["\\first_page","\\slide","\\endslide","\\sub","\\image"]
 kwsub=["width","pos","type","inside_pos","boxed"]
@@ -185,7 +186,7 @@ def main():
         
     kwl=limits(lines)
     #
-    # file which is to be genarated
+    # generate LaTeX file:
     #
     created= "BeamerSlides.tex"
     with open(created,"w") as flatex:
@@ -199,5 +200,9 @@ def main():
             flatex.write(LaTeX)
             flatex.write("\n")
             ip+=1
-            #
-    print("ok, end.\n",created, "was created.")
+    #
+    print(created, "was created.")
+    with open("master.tex","w") as f:
+        f.write(load_template("mainlatex"))# not a real template
+    print("master.tex was created")
+    print("end.")
